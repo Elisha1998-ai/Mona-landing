@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -16,23 +17,28 @@ function t<T>(dark: boolean, d: T, l: T): T { return dark ? d : l; }
 // ── BUTTONS ──────────────────────────────────────────────────────────────────
 interface WAButtonProps {
   large?: boolean;
-  dark?: boolean;
+  inverted?: boolean;
 }
 
-function WAButton({ large }: WAButtonProps) {
+function WAButton({ large, inverted }: WAButtonProps) {
   const [hov, setHov] = useState(false);
+  
+  const baseBg = inverted ? "#fff" : "#000";
+  const hoverBg = inverted ? "#f3f4f6" : "#222";
+  const textColor = inverted ? "#000" : "#fff";
+
   return (
     <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer"
       onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
       style={{
         display: "inline-flex", alignItems: "center",
-        padding: large ? "12px 24px" : "9px 18px",
-        fontSize: large ? 14 : 13, fontWeight: 500, fontFamily: "Inter, sans-serif",
+        padding: large ? "10px 20px" : "7px 14px",
+        fontSize: large ? 13 : 12, fontWeight: 500, fontFamily: "Inter, sans-serif",
         borderRadius: 8, textDecoration: "none", cursor: "pointer",
-        background: hov ? "#1d4ed8" : "#2563eb",
-        color: "#fff",
+        background: hov ? hoverBg : baseBg,
+        color: textColor,
         border: "none",
-        transition: "background 0.15s",
+        transition: "all 0.15s",
       }}>
       Get early access
     </a>
@@ -48,13 +54,13 @@ function ThemeToggle({ dark, onToggle }: ThemeToggleProps) {
   return (
     <button onClick={onToggle} style={{
       display: "flex", alignItems: "center", justifyContent: "center",
-      width: 36, height: 36, borderRadius: 8, cursor: "pointer",
+      width: 32, height: 32, borderRadius: 8, cursor: "pointer",
       background: t(dark, "#1a1a1a", "#f3f4f6"),
       border: `1px solid ${t(dark, "#333", "#e5e7eb")}`,
       color: t(dark, "#aaa", "#555"),
       transition: "all 0.2s",
     }}>
-      {dark ? <Sun size={15} /> : <Moon size={15} />}
+      {dark ? <Sun size={14} /> : <Moon size={14} />}
     </button>
   );
 }
@@ -340,7 +346,7 @@ export default function MonaWaitlist() {
               <div key={p.name} style={{ border: `1px solid ${cardBdr}`, borderRadius: 16, padding: 28, background: cardBg, transition: "background 0.3s" }}>
                 <div style={{ display: "flex", gap: 2, marginBottom: 20 }}>
                   {[...Array(5)].map((_, i) => (
-                    <svg key={i} width="12" height="12" viewBox="0 0 24 24" fill="#2563eb"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg key={i} width="12" height="12" viewBox="0 0 24 24" fill="#000"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                   ))}
                 </div>
                 <p style={{ fontSize: 14, color: bodyCol, lineHeight: 1.8, marginBottom: 24, fontFamily: F }}>"{p.quote}"</p>
@@ -376,12 +382,12 @@ export default function MonaWaitlist() {
                 { plan: "Growth",          price: "Coming soon",     desc: "For scaling merchants",    highlight: false },
                 { plan: "Pro",             price: "Coming soon",     desc: "For high-volume stores",   highlight: false },
               ].map((tier, i, arr) => (
-                <div key={tier.plan} style={{ padding: "22px 28px", borderBottom: i < arr.length - 1 ? `1px solid ${cardBdr}` : "none", background: tier.highlight ? t(dark,"#0d1a3a","#eff6ff") : cardBg, display: "flex", alignItems: "center", justifyContent: "space-between", transition: "background 0.3s" }}>
+                <div key={tier.plan} style={{ padding: "22px 28px", borderBottom: i < arr.length - 1 ? `1px solid ${cardBdr}` : "none", background: tier.highlight ? t(dark,"#0d1a3a","#f9fafb") : cardBg, display: "flex", alignItems: "center", justifyContent: "space-between", transition: "background 0.3s" }}>
                   <div>
-                    <div style={{ fontWeight: 500, fontSize: 14, color: tier.highlight ? t(dark,"#fff","#1d4ed8") : mutedCol, marginBottom: 4, fontFamily: F }}>{tier.plan}</div>
-                    <div style={{ fontSize: 12, color: tier.highlight ? t(dark,"#6b9eff","#3b82f6") : t(dark,"#333","#d1d5db"), fontFamily: F }}>{tier.desc}</div>
+                    <div style={{ fontWeight: 500, fontSize: 14, color: tier.highlight ? t(dark,"#fff","#111") : mutedCol, marginBottom: 4, fontFamily: F }}>{tier.plan}</div>
+                    <div style={{ fontSize: 12, color: tier.highlight ? t(dark,"#666","#6b7280") : t(dark,"#333","#d1d5db"), fontFamily: F }}>{tier.desc}</div>
                   </div>
-                  <div style={{ fontWeight: 500, fontSize: 13, color: tier.highlight ? "#2563eb" : mutedCol, fontFamily: F }}>{tier.price}</div>
+                  <div style={{ fontWeight: 500, fontSize: 13, color: tier.highlight ? "#000" : mutedCol, fontFamily: F }}>{tier.price}</div>
                 </div>
               ))}
             </div>
@@ -400,14 +406,14 @@ export default function MonaWaitlist() {
           <p style={{ fontSize: 16, color: "#9ca3af", maxWidth: 440, margin: "0 auto 40px", lineHeight: 1.8, fontFamily: F }}>
             Stop doing everything alone. Let Mona handle the heavy lifting while you focus on growth.
           </p>
-          <WAButton large />
+          <WAButton large inverted />
           <p style={{ fontSize: 12, color: "#555", marginTop: 16, fontFamily: F }}>No credit card required · No spam · Early access only</p>
         </div>
       </section>
 
       {/* FOOTER */}
       <div style={{ borderTop: "1px solid #111", padding: "32px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 16, transition: "border 0.3s", background: "#000", position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", bottom: "-50px", left: "50%", transform: "translateX(-50%)", width: "60%", height: "100px", background: "radial-gradient(circle, rgba(37,99,235,0.4) 0%, transparent 70%)", filter: "blur(40px)", pointerEvents: "none" }} />
+        <div style={{ position: "absolute", bottom: "-50px", left: "50%", transform: "translateX(-50%)", width: "60%", height: "100px", background: "radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%)", filter: "blur(40px)", pointerEvents: "none" }} />
         <span style={{ fontWeight: 800, fontSize: 16, color: "#fff", letterSpacing: "-0.5px", fontFamily: F, zIndex: 1 }}>mona.</span>
         <p style={{ fontSize: 12, color: "#555", fontFamily: F, zIndex: 1 }}>© 2025 Mona. Built for African merchants. 🇳🇬</p>
         <p style={{ fontSize: 12, color: "#555", fontFamily: F, zIndex: 1 }}>Nigeria · Lagos</p>
