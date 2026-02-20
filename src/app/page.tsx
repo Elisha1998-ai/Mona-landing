@@ -2,12 +2,13 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import { 
   Store, Package, BarChart2, FileText, ArrowRight, Zap, Target, 
-  MessageCircle, Sun, Moon, Check, Link2, MoreHorizontal, 
-  Sparkles, Clock, ArrowUp, X, ChevronDown 
+  Sun, Moon, Star
 } from "lucide-react";
 import { HeroMockup } from "@/components/landing/HeroMockup";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const WHATSAPP_LINK = "https://chat.whatsapp.com/YOUR_INVITE_LINK_HERE";
 
@@ -32,9 +33,9 @@ function WAButton({ large, inverted }: WAButtonProps) {
       onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
       style={{
         display: "inline-flex", alignItems: "center",
-        padding: large ? "10px 20px" : "7px 14px",
+        padding: large ? "8px 16px" : "6px 12px",
         fontSize: large ? 13 : 12, fontWeight: 500, fontFamily: "Inter, sans-serif",
-        borderRadius: 8, textDecoration: "none", cursor: "pointer",
+        borderRadius: 6, textDecoration: "none", cursor: "pointer",
         background: hov ? hoverBg : baseBg,
         color: textColor,
         border: "none",
@@ -42,26 +43,6 @@ function WAButton({ large, inverted }: WAButtonProps) {
       }}>
       Get early access
     </a>
-  );
-}
-
-interface ThemeToggleProps {
-  dark: boolean;
-  onToggle: () => void;
-}
-
-function ThemeToggle({ dark, onToggle }: ThemeToggleProps) {
-  return (
-    <button onClick={onToggle} style={{
-      display: "flex", alignItems: "center", justifyContent: "center",
-      width: 32, height: 32, borderRadius: 8, cursor: "pointer",
-      background: t(dark, "#1a1a1a", "#f3f4f6"),
-      border: `1px solid ${t(dark, "#333", "#e5e7eb")}`,
-      color: t(dark, "#aaa", "#555"),
-      transition: "all 0.2s",
-    }}>
-      {dark ? <Sun size={14} /> : <Moon size={14} />}
-    </button>
   );
 }
 
@@ -74,19 +55,7 @@ interface HeadingProps {
   children: React.ReactNode;
 }
 
-function H1({ dark, children }: HeadingProps) {
-  return (
-    <h1 style={{ fontSize: "clamp(2.8rem, 6vw, 5rem)", fontWeight: 600, letterSpacing: "-3px", lineHeight: 1.05, color: t(dark, "#fff", "#111"), fontFamily: F, margin: "0 auto 24px", maxWidth: 760 }}>
-      {children}
-    </h1>
-  );
-}
-
-interface H2Props extends HeadingProps {
-  maxWidth?: number | string;
-}
-
-function H2({ dark, children, maxWidth }: H2Props) {
+function H2({ dark, children, maxWidth }: HeadingProps & { maxWidth?: number | string }) {
   return (
     <h2 style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.5rem)", fontWeight: 600, letterSpacing: "-1.5px", lineHeight: 1.15, color: t(dark, "#fff", "#111"), fontFamily: F, maxWidth: maxWidth || "none" }}>
       {children}
@@ -106,19 +75,19 @@ function Divider({ dark }: { dark: boolean }) {
   return <div style={{ borderTop: `1px solid ${t(dark, "#111", "#f3f4f6")}` }} />;
 }
 
-const features = [
-  { Icon: Store,     title: "Set up your store",   desc: "Tell Mona your business name and what you sell. She handles branding, colors, and layout in minutes." },
-  { Icon: Package,   title: "Manage products",     desc: "Add, edit, or remove products by chatting. Bulk upload a list and Mona handles the rest." },
-  { Icon: BarChart2, title: "Business insights",   desc: "Ask how your business is doing. Mona answers in plain English — no dashboards to decode." },
-  { Icon: FileText,  title: "Generate invoices",   desc: "Need an invoice? Just ask. Mona creates and sends professional PDF invoices instantly." },
-  { Icon: Zap,       title: "Email marketing",     desc: "Tell Mona to email your customers about a sale. She writes and sends it — you just approve." },
-  { Icon: Target,    title: "Order management",    desc: "View orders, update statuses, and track fulfilment — all from a single conversation." },
+const benefits = [
+  { Icon: Store,     title: "Launch in Minutes",   desc: "Go from idea to a professional storefront without touched a line of code. Mona handles everything." },
+  { Icon: Package,   title: "Inventory Control",   desc: "Never oversell again. Just tell Mona what arrived and she updates your inventory instantly." },
+  { Icon: BarChart2, title: "Clear Insights",      desc: "Get real-time performance reports in plain English. Understand your growth without the data headache." },
+  { Icon: FileText,  title: "Professional Image",  desc: "Send beautiful PDF invoices that build trust. Mona makes your business look world-class." },
+  { Icon: Zap,       title: "Sales Automation",    desc: "Recover abandoned carts and run email campaigns on autopilot. Focus on making, not marketing." },
+  { Icon: Target,    title: "Unified Workflow",    desc: "Consolidate orders from WhatsApp and IG. One chat to manage your entire operation." },
 ];
 
 const proof = [
-  { quote: "This is exactly what I've been looking for. Managing my store on Shopify is a headache — Mona sounds like a lifesaver.", name: "Temi A.", role: "Fashion Seller, Lagos", initials: "TA" },
-  { quote: "I can't believe you can just chat to manage your whole store. This is going to be big for Nigerian sellers.", name: "Chidi O.", role: "Entrepreneur, Abuja", initials: "CO" },
-  { quote: "I run my whole business on Instagram DMs. If Mona can manage everything in one place, I'm in.", name: "Amaka F.", role: "Beauty Brand Owner, Port Harcourt", initials: "AF" },
+  { quote: "This is exactly what I've been looking for. Managing my store on Shopify is a headache — Mona sounds like a lifesaver.", name: "Temi A.", role: "Fashion Seller, Lagos", image: PlaceHolderImages[0] },
+  { quote: "I can't believe you can just chat to manage your whole store. This is going to be big for Nigerian sellers.", name: "Chidi O.", role: "Entrepreneur, Abuja", image: PlaceHolderImages[1] },
+  { quote: "I run my whole business on Instagram DMs. If Mona can manage everything in one place, I'm in.", name: "Amaka F.", role: "Beauty Brand Owner, Port Harcourt", image: PlaceHolderImages[2] },
 ];
 
 // ── MAIN ──────────────────────────────────────────────────────────────────────
@@ -163,11 +132,7 @@ export default function MonaWaitlist() {
         .d1000{ animation-delay: 1100ms; }
 
         @media (max-width: 640px) {
-          .hero-mockup { border-radius: 12px !important; }
-          .hm-header { padding: 12px 16px !important; }
           .hm-content { padding: 20px !important; min-height: auto !important; }
-          .hm-tooltip { left: 50% !important; transform: translateX(-50%); top: -45px !important; width: max-content; }
-          .hm-input { border-radius: 12px !important; }
         }
       `}</style>
 
@@ -183,18 +148,14 @@ export default function MonaWaitlist() {
 
       {/* HERO */}
       <section style={{ paddingTop: 140, paddingBottom: 0, textAlign: "center", position: "relative", overflow: "hidden" }}>
-        {/* Dot grid background */}
         <div style={{ position: "absolute", inset: 0, pointerEvents: "none", backgroundImage: `radial-gradient(${t(dark,"rgba(255,255,255,0.06)","rgba(0,0,0,0.06)")} 1px, transparent 1px)`, backgroundSize: "28px 28px", maskImage: "radial-gradient(ellipse 70% 55% at 50% 0%, black 40%, transparent 100%)" }} />
 
         <div style={{ ...C, position: "relative", display: "flex", flexDirection: "column", alignItems: "center" }}>
-
-          {/* Badge */}
           <div className="appear d0" style={{ display: "inline-flex", alignItems: "center", gap: 8, border: `1px solid ${t(dark,"#2a2a2a","#e5e7eb")}`, borderRadius: 100, padding: "5px 16px", fontSize: 12, color: mutedCol, marginBottom: 28, fontFamily: F, background: t(dark,"rgba(255,255,255,0.03)","rgba(0,0,0,0.02)") }}>
             <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#22c55e", display: "inline-block", animation: "blink 2s infinite" }} />
             Now accepting early access signups
           </div>
 
-          {/* Gradient headline */}
           <h1 className="appear d100" style={{
             fontSize: "clamp(2.8rem, 6vw, 5.5rem)",
             fontWeight: 600,
@@ -214,21 +175,17 @@ export default function MonaWaitlist() {
             Your store,<br />managed by AI.
           </h1>
 
-          {/* Description */}
           <p className="appear d200" style={{ fontSize: 18, color: bodyCol, maxWidth: 460, lineHeight: 1.75, fontFamily: F, fontWeight: 400, marginBottom: 36 }}>
             Stop managing your business manually. Tell Mona what you need — she handles the rest.
           </p>
 
-          {/* CTA */}
           <div className="appear d400" style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", justifyContent: "center", marginBottom: 72 }}>
             <WAButton large />
             <span style={{ fontSize: 12, color: mutedCol, fontFamily: F }}>Free to join · No credit card</span>
           </div>
         </div>
 
-        {/* Mockup frame + glow */}
-        <div style={{ ...C, position: "relative", display: "flex", justifyContent: "center" }}>
-          {/* MockupFrame */}
+        <div style={{ ...C, position: "relative", display: "flex", justifyContent: "center", padding: 0, maxWidth: 1040 }}>
           <div className="appear-zoom d700" style={{
             position: "relative", zIndex: 1,
             background: t(dark, "rgba(255,255,255,0.035)", "rgba(0,0,0,0.025)"),
@@ -237,7 +194,6 @@ export default function MonaWaitlist() {
             borderRadius: "16px 16px 0 0",
             padding: "8px 8px 0",
             width: "100%",
-            maxWidth: 880,
             maskImage: "linear-gradient(to bottom, black 95%, transparent 100%)",
             WebkitMaskImage: "linear-gradient(to bottom, black 95%, transparent 100%)",
           }}>
@@ -315,13 +271,13 @@ export default function MonaWaitlist() {
 
       <Divider dark={dark} />
 
-      {/* FEATURES */}
+      {/* BENEFITS */}
       <section style={{ padding: "100px 0" }}>
         <div style={C}>
-          <Label dark={dark}>Features</Label>
+          <Label dark={dark}>Benefits</Label>
           <H2 dark={dark} maxWidth={480}>Everything your business needs, in one chat.</H2>
           <div style={{ marginTop: 56, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 1, border: `1px solid ${cardBdr}`, borderRadius: 16, overflow: "hidden" }}>
-            {features.map(({ Icon, title, desc }) => (
+            {benefits.map(({ Icon, title, desc }) => (
               <div key={title} style={{ padding: "32px 28px", borderRight: `1px solid ${cardBdr}`, borderBottom: `1px solid ${cardBdr}`, background: cardBg, transition: "background 0.3s" }}>
                 <div style={{ width: 36, height: 36, borderRadius: 10, border: `1px solid ${iconBdr}`, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 20 }}>
                   <Icon size={16} color={iconCol} />
@@ -346,12 +302,20 @@ export default function MonaWaitlist() {
               <div key={p.name} style={{ border: `1px solid ${cardBdr}`, borderRadius: 16, padding: 28, background: cardBg, transition: "background 0.3s" }}>
                 <div style={{ display: "flex", gap: 2, marginBottom: 20 }}>
                   {[...Array(5)].map((_, i) => (
-                    <svg key={i} width="12" height="12" viewBox="0 0 24 24" fill="#000"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <Star key={i} size={12} fill="#2563EB" color="#2563EB" />
                   ))}
                 </div>
                 <p style={{ fontSize: 14, color: bodyCol, lineHeight: 1.8, marginBottom: 24, fontFamily: F }}>"{p.quote}"</p>
                 <div style={{ display: "flex", alignItems: "center", gap: 12, paddingTop: 20, borderTop: `1px solid ${cardBdr}` }}>
-                  <div style={{ width: 36, height: 36, borderRadius: "50%", background: t(dark,"#1a1a1a","#f3f4f6"), border: `1px solid ${cardBdr}`, display: "flex", alignItems: "center", justifyContent: "center", color: t(dark,"#fff","#111"), fontWeight: 700, fontSize: 12, flexShrink: 0, fontFamily: F }}>{p.initials}</div>
+                  <div style={{ width: 36, height: 36, borderRadius: "50%", overflow: "hidden", border: `1px solid ${cardBdr}`, flexShrink: 0 }}>
+                    <Image 
+                      src={p.image.imageUrl} 
+                      alt={p.image.description} 
+                      width={36} 
+                      height={36} 
+                      data-ai-hint={p.image.imageHint}
+                    />
+                  </div>
                   <div>
                     <div style={{ fontWeight: 600, fontSize: 13, color: t(dark,"#fff","#111"), fontFamily: F }}>{p.name}</div>
                     <div style={{ fontSize: 12, color: mutedCol, fontFamily: F }}>{p.role}</div>
@@ -382,12 +346,12 @@ export default function MonaWaitlist() {
                 { plan: "Growth",          price: "Coming soon",     desc: "For scaling merchants",    highlight: false },
                 { plan: "Pro",             price: "Coming soon",     desc: "For high-volume stores",   highlight: false },
               ].map((tier, i, arr) => (
-                <div key={tier.plan} style={{ padding: "22px 28px", borderBottom: i < arr.length - 1 ? `1px solid ${cardBdr}` : "none", background: tier.highlight ? t(dark,"#0d1a3a","#f9fafb") : cardBg, display: "flex", alignItems: "center", justifyContent: "space-between", transition: "background 0.3s" }}>
+                <div key={tier.plan} style={{ padding: "22px 28px", borderBottom: i < arr.length - 1 ? `1px solid ${cardBdr}` : "none", background: tier.highlight ? t(dark,"#0d1a3a","#eff6ff") : cardBg, display: "flex", alignItems: "center", justifyContent: "space-between", transition: "background 0.3s" }}>
                   <div>
-                    <div style={{ fontWeight: 500, fontSize: 14, color: tier.highlight ? t(dark,"#fff","#111") : mutedCol, marginBottom: 4, fontFamily: F }}>{tier.plan}</div>
-                    <div style={{ fontSize: 12, color: tier.highlight ? t(dark,"#666","#6b7280") : t(dark,"#333","#d1d5db"), fontFamily: F }}>{tier.desc}</div>
+                    <div style={{ fontWeight: 500, fontSize: 14, color: tier.highlight ? t(dark,"#fff","#1d4ed8") : mutedCol, marginBottom: 4, fontFamily: F }}>{tier.plan}</div>
+                    <div style={{ fontSize: 12, color: tier.highlight ? t(dark,"#6b9eff","#3b82f6") : t(dark,"#333","#d1d5db"), fontFamily: F }}>{tier.desc}</div>
                   </div>
-                  <div style={{ fontWeight: 500, fontSize: 13, color: tier.highlight ? "#000" : mutedCol, fontFamily: F }}>{tier.price}</div>
+                  <div style={{ fontWeight: 500, fontSize: 13, color: tier.highlight ? "#2563eb" : mutedCol, fontFamily: F }}>{tier.price}</div>
                 </div>
               ))}
             </div>
@@ -413,7 +377,7 @@ export default function MonaWaitlist() {
 
       {/* FOOTER */}
       <div style={{ borderTop: "1px solid #111", padding: "32px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 16, transition: "border 0.3s", background: "#000", position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", bottom: "-50px", left: "50%", transform: "translateX(-50%)", width: "60%", height: "100px", background: "radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%)", filter: "blur(40px)", pointerEvents: "none" }} />
+        <div style={{ position: "absolute", bottom: "-50px", left: "50%", transform: "translateX(-50%)", width: "60%", height: "100px", background: "radial-gradient(circle, rgba(37,99,235,0.4) 0%, transparent 70%)", filter: "blur(40px)", pointerEvents: "none" }} />
         <span style={{ fontWeight: 800, fontSize: 16, color: "#fff", letterSpacing: "-0.5px", fontFamily: F, zIndex: 1 }}>mona.</span>
         <p style={{ fontSize: 12, color: "#555", fontFamily: F, zIndex: 1 }}>© 2025 Mona. Built for African merchants. 🇳🇬</p>
         <p style={{ fontSize: 12, color: "#555", fontFamily: F, zIndex: 1 }}>Nigeria · Lagos</p>

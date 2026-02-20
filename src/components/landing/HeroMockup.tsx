@@ -3,9 +3,8 @@
 
 import { useState, useEffect } from "react";
 import { 
-  Store, Package, BarChart2, FileText, ArrowRight, Zap, 
-  MessageCircle, Sparkles, Send, Paperclip, MoreHorizontal, 
-  Check, ChevronUp, Clock, Search, Command, ArrowUp
+  ArrowRight, Zap, MessageCircle, Sparkles, Send, Paperclip, 
+  MoreHorizontal, Check, ChevronUp, Clock, Search, Command, ArrowUp
 } from "lucide-react";
 
 export function HeroMockup({ dark }: { dark: boolean }) {
@@ -14,21 +13,20 @@ export function HeroMockup({ dark }: { dark: boolean }) {
 
   if (!mounted) return null;
 
-  // Colors based on the provided UI image (Light-focused as per landing page)
+  // Primary Blue color #2563EB
   const bg = "#FFFFFF";
   const border = "#E5E7EB";
   const textPrim = "#111827";
   const textSec = "#6B7280";
-  const purple = "#9333EA";
-  const lightPurple = "#FAF5FF";
+  const blue = "#2563EB";
+  const lightBlue = "#F0F9FF";
   const userMsgBg = "#F3F4F6";
 
   return (
     <div style={{ 
       width: "100%", 
-      maxWidth: 840, 
       background: bg, 
-      borderRadius: 16, 
+      borderRadius: "16px 16px 0 0", 
       boxShadow: "0 20px 50px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.03)",
       overflow: "hidden",
       fontFamily: "Inter, sans-serif",
@@ -43,7 +41,7 @@ export function HeroMockup({ dark }: { dark: boolean }) {
         borderBottom: `1px solid ${border}` 
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <div style={{ color: purple }}>
+          <div style={{ color: blue }}>
             <Sparkles size={18} />
           </div>
           <span style={{ fontWeight: 600, fontSize: 14, color: textPrim }}>Ask Mona</span>
@@ -59,7 +57,7 @@ export function HeroMockup({ dark }: { dark: boolean }) {
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 6, color: purple, fontSize: 13, fontWeight: 500, cursor: "pointer" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 6, color: blue, fontSize: 13, fontWeight: 500, cursor: "pointer" }}>
             <Check size={14} /> Save
           </div>
           <div style={{ color: textSec, cursor: "pointer" }}><Paperclip size={16} /></div>
@@ -102,7 +100,7 @@ export function HeroMockup({ dark }: { dark: boolean }) {
             maxWidth: "90%",
             position: "relative"
           }}>
-            Your store performed exceptionally well this week. You made <span style={{ fontWeight: 700, borderBottom: `2px solid ${purple}` }}>₦184,000 across 23 orders</span>, which is an <span style={{ color: purple, fontWeight: 600 }}>18% increase</span> compared to last week. The <span style={{ color: purple }}>Ankara Tote Bag</span> remains your top-selling product, contributing to 35% of your total revenue.
+            Your store performed exceptionally well this week. You made <span style={{ fontWeight: 700, borderBottom: `2px solid ${blue}` }}>₦184,000 across 23 orders</span>, which is an <span style={{ color: blue, fontWeight: 600 }}>18% increase</span> compared to last week. The <span style={{ color: blue }}>Ankara Tote Bag</span> remains your top-selling product, contributing to 35% of your total revenue.
             
             <div style={{ 
               position: "absolute", 
@@ -184,11 +182,11 @@ export function HeroMockup({ dark }: { dark: boolean }) {
         {/* Bottom Input Area */}
         <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: 12 }}>
           <div style={{ 
-            background: lightPurple, 
+            background: lightBlue, 
             padding: "8px 16px", 
             borderRadius: "8px 8px 0 0", 
-            borderBottom: `1px solid ${purple}`,
-            color: purple,
+            borderBottom: `1px solid ${blue}`,
+            color: blue,
             fontSize: 12,
             fontWeight: 600,
             display: "flex",
@@ -214,12 +212,12 @@ export function HeroMockup({ dark }: { dark: boolean }) {
                 borderRadius: 100, 
                 fontSize: 11, 
                 fontWeight: 600, 
-                color: purple,
+                color: blue,
                 display: "flex",
                 alignItems: "center",
                 gap: 4
               }}>
-                Speed <div style={{ width: 14, height: 8, background: purple, borderRadius: 10, position: "relative" }}><div style={{ width: 6, height: 6, background: "#FFF", borderRadius: "50%", position: "absolute", right: 1, top: 1 }} /></div>
+                Speed <div style={{ width: 14, height: 8, background: blue, borderRadius: 10, position: "relative" }}><div style={{ width: 6, height: 6, background: "#FFF", borderRadius: "50%", position: "absolute", right: 1, top: 1 }} /></div>
               </div>
               <Paperclip size={18} color="#9CA3AF" />
               <Search size={18} color="#9CA3AF" />
